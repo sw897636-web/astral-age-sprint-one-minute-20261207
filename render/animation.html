@@ -531,6 +531,19 @@ function shot2(t, lt) {
   drawCrystal(540, 1420 + bob, 560, 120, t);
   drawCrystal(380, 1420 + bob, 300, 70, t);
   drawCrystal(700, 1420 + bob, 340, 78, t);
+  // the traveller stands on the island's crown, staff raised to the
+  // great crystal — the crystal's glow rims the dark cloak
+  const isleBob = Math.sin(t * 0.5) * 10;
+  drawTraveller(540, 1422 + isleBob, 0.95, t, "raise");
+  // faint glow where the staff orb meets the crystal tip
+  ctx.save();
+  const orbX = 540 + 130 * 0.95, orbY = 1422 + isleBob - 652 * 0.95;
+  const og = ctx.createRadialGradient(orbX, orbY, 0, orbX, orbY, 130);
+  og.addColorStop(0, "rgba(190,245,255,0.55)");
+  og.addColorStop(1, "rgba(190,245,255,0)");
+  ctx.fillStyle = og;
+  ctx.beginPath(); ctx.arc(orbX, orbY, 130, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
 }
 
 function shot3(t, lt) {
@@ -541,25 +554,38 @@ function shot3(t, lt) {
   g.addColorStop(0, "rgba(160,220,255,0.5)"); g.addColorStop(1, "rgba(160,220,255,0)");
   ctx.fillStyle = g; ctx.fillRect(0, 1200, W, 720);
   drawRidge(1620, 44, 100);
-  const wx = lerp(300, 470, ease(clamp(lt / 6.25, 0, 1)));
-  const ws = lerp(0.8, 1.0, ease(clamp(lt / 6.25, 0, 1)));
-  drawTraveller(wx, 1620, ws, t, null);
+  // the traveller strides up to the portal in the foreground, staff
+  // raised — the figure is a third of the frame tall, not a speck
+  const px = lerp(600, 700, ease(clamp(lt / 6.25, 0, 1)));
+  const ps = lerp(1.15, 1.32, ease(clamp(lt / 6.25, 0, 1)));
+  // the orb's light spills onto the traveller's cloak
+  ctx.save();
+  const pg = ctx.createRadialGradient(px + 130 * ps, 1630 - 652 * ps, 0,
+    px + 130 * ps, 1630 - 652 * ps, 300);
+  pg.addColorStop(0, "rgba(190,245,255,0.35)");
+  pg.addColorStop(1, "rgba(190,245,255,0)");
+  ctx.fillStyle = pg;
+  ctx.fillRect(px - 200, 1630 - 652 * ps - 300, 700, 700);
+  ctx.restore();
+  drawTraveller(px, 1630, ps, t, "raise");
 }
 
 function shot4(t, lt) {
   drawSky(t, "#0d0524", "#241052", "#3a1a5e");
   drawPlanet(180, 260, 120, t, "rose");
   drawTemple(t);
-  // floating platform + traveller
+  // floating platform + traveller, now a foreground figure
   ctx.save();
   const bob = Math.sin(t * 0.5 + 1) * 8;
   ctx.fillStyle = "#120a24";
-  ctx.beginPath(); ctx.ellipse(540, 1620 + bob, 300, 60, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(540, 1620 + bob, 400, 70, 0, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath();
-  ctx.moveTo(280, 1620 + bob); ctx.lineTo(540, 1780 + bob); ctx.lineTo(800, 1620 + bob);
+  ctx.moveTo(200, 1620 + bob); ctx.lineTo(540, 1800 + bob); ctx.lineTo(880, 1620 + bob);
   ctx.closePath(); ctx.fill();
   ctx.restore();
-  drawTraveller(540, 1620 + bob, 0.62, t, "raise");
+  // the traveller stands on the platform's front edge, staff raised
+  // toward the great pyramid — cloak rim-lit by the temple's glow
+  drawTraveller(540, 1622 + bob, 1.18, t, "raise");
 }
 
 function shot5(t, lt) {
